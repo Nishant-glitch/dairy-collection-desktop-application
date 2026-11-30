@@ -102,10 +102,10 @@ function App() {
   }, [isAuthenticated]);
 
   const loadingScreen = (
-    <div className="min-h-screen flex items-center justify-center bg-[#F8FAF9]">
+    <div className="min-h-screen flex items-center justify-center">
       <div className="flex flex-col items-center gap-6">
-        <div className="animate-bounce" style={{ width: 80, height: 80, background: 'linear-gradient(135deg, #f59e0b, #d97706)', borderRadius: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 20px 40px rgba(245,158,11,0.2)' }}>
-          <Milk color="#0f172a" size={40} />
+        <div className="animate-bounce" style={{ width: 80, height: 80, background: 'linear-gradient(135deg, #EE6A4D, #C2452D)', borderRadius: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 20px 40px rgba(238,106,77,0.3)' }}>
+          <Milk color="#fff" size={40} />
         </div>
         <div style={{ color: 'var(--ink)', fontSize: 24, fontWeight: 800, letterSpacing: '1px' }}>DCS PRO</div>
       </div>
@@ -182,7 +182,7 @@ function App() {
   const renderPage = () => {
     switch (currentPage) {
       case 'dashboard':
-        return <Dashboard />;
+        return <Dashboard onNavigate={setCurrentPage} />;
       case 'dcs-master':
         return <DCSMaster />;
       case 'farmer-master':
@@ -216,7 +216,7 @@ function App() {
       case 'admin-recover-balances':
         return <AdminRecoverBalances />;
       default:
-        return <Dashboard />;
+        return <Dashboard onNavigate={setCurrentPage} />;
     }
   };
 
@@ -224,7 +224,7 @@ function App() {
     <div
       role="status"
       style={{
-        background: '#b45309', color: '#fff',
+        background: '#A8600A', color: '#fff', borderRadius: 999,
         padding: '6px 14px', fontSize: 12, fontWeight: 700,
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
         flexShrink: 0,
@@ -239,23 +239,26 @@ function App() {
     <LanguageProvider>
       <div className="min-h-screen flex flex-col app-shell">
         {graceBanner}
-        <Navbar onMenuToggle={() => setSidebarOpen(!sidebarOpen)} onNavigate={setCurrentPage} />
         <div className="flex flex-1 relative app-body-row">
-          <Sidebar 
-            currentPage={currentPage} 
-            onNavigate={setCurrentPage} 
+          <Sidebar
+            currentPage={currentPage}
+            onNavigate={setCurrentPage}
             isOpen={sidebarOpen}
             onClose={() => setSidebarOpen(false)}
           />
           {sidebarOpen && (
-            <div 
-              className="md:hidden fixed inset-0 bg-black/50 z-40"
+            <div
+              className="md:hidden fixed inset-0 z-40"
+              style={{ background: 'rgba(40,22,16,0.35)' }}
               onClick={() => setSidebarOpen(false)}
             />
           )}
-          <main className="flex-1 overflow-x-hidden main-content">
-            {renderPage()}
-          </main>
+          <div className="flex flex-col flex-1 min-w-0 main-column">
+            <Navbar onMenuToggle={() => setSidebarOpen(!sidebarOpen)} onNavigate={setCurrentPage} />
+            <main className="flex-1 overflow-x-hidden main-content">
+              {renderPage()}
+            </main>
+          </div>
         </div>
       </div>
     </LanguageProvider>
@@ -268,13 +271,13 @@ function App() {
 
 const offlineFrame: React.CSSProperties = {
   minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-  padding: 24, background: '#F4F7F5',
+  padding: 24,
   fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Roboto, sans-serif',
 };
 const offlineCard: React.CSSProperties = {
-  maxWidth: 480, background: '#fff', borderRadius: 16,
+  maxWidth: 480, background: 'rgba(255,250,246,0.9)', borderRadius: 28,
   padding: 32, boxShadow: '0 18px 48px rgba(16,40,28,0.12)',
-  border: '1px solid #E6ECE8', textAlign: 'center',
+  border: '1px solid rgba(255,255,255,0.7)', textAlign: 'center',
 };
 
 const FirstLoginOfflineScreen: React.FC = () => (
@@ -299,8 +302,8 @@ const FirstLoginOfflineScreen: React.FC = () => (
       <button
         onClick={() => window.location.reload()}
         style={{
-          marginTop: 20, padding: '10px 20px', border: 'none', borderRadius: 10,
-          background: '#18A558', color: '#fff', fontSize: 13, fontWeight: 700, cursor: 'pointer',
+          marginTop: 20, padding: '10px 22px', border: 'none', borderRadius: 999,
+          background: '#1C1614', color: '#fff', fontSize: 13, fontWeight: 700, cursor: 'pointer',
         }}
       >
         Retry
@@ -328,8 +331,8 @@ const VerifySubscriptionOfflineScreen: React.FC = () => (
       <button
         onClick={() => window.location.reload()}
         style={{
-          marginTop: 20, padding: '10px 20px', border: 'none', borderRadius: 10,
-          background: '#18A558', color: '#fff', fontSize: 13, fontWeight: 700, cursor: 'pointer',
+          marginTop: 20, padding: '10px 22px', border: 'none', borderRadius: 999,
+          background: '#1C1614', color: '#fff', fontSize: 13, fontWeight: 700, cursor: 'pointer',
         }}
       >
         Retry

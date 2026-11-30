@@ -1,34 +1,56 @@
 @import "tailwindcss";
 
+/* =====================================================================
+   DCS Pro — warm light-glass theme
+   ---------------------------------------------------------------------
+   Surfaces are translucent cream over a warm gradient. Blur is used ONLY
+   on the two chrome pieces (sidebar + top bar) and on modals — never on
+   the dozens of cards inside pages — so old 32-bit / Win 7 PCs stay
+   smooth. Over a smooth gradient a blur adds nothing visible anyway.
+   ===================================================================== */
 :root {
-  --bg:           #F4F7F5;
-  --surface:      #FFFFFF;
-  --surface-2:    #F8FAF9;
-  /* Text scale — darkened globally for readability on cheap village-screens
-     and for older / bespectacled clerks. Kept as *dark* rather than pure #000
-     so hairline strokes on rendering don't halate. Placeholders opt out of
-     --muted via an explicit rule further down. */
-  --ink:          #0a0a0a;  /* primary body text */
-  --ink-2:        #374151;  /* secondary — labels, subheads */
-  --muted:        #4b5563;  /* helper text, captions */
-  --line:         #E6ECE8;
-  --line-2:       #EEF2F0;
+  --bg:           #F6EDE6;
+  --bg-grad:      radial-gradient(1200px 700px at 12% -10%, #FFE6D8 0%, rgba(255,230,216,0) 60%),
+                  radial-gradient(900px 600px at 100% 0%, #F9DCCB 0%, rgba(249,220,203,0) 55%),
+                  radial-gradient(900px 700px at 60% 110%, #EFE3D6 0%, rgba(239,227,214,0) 60%),
+                  linear-gradient(160deg, #FBF2EC 0%, #F3E6DC 100%);
 
-  --brand:        #18A558;
-  --brand-strong: #128046;
-  --brand-soft:   #E7F6EE;
-  --brand-ring:   rgba(24,165,88,0.18);
+  /* Glass surfaces */
+  --surface:       rgba(255, 250, 246, 0.80);   /* cards */
+  --surface-2:     rgba(250, 236, 228, 0.70);   /* inner rows, table heads, hovers */
+  --surface-solid: #FFFAF6;                     /* inputs, modals, popovers */
+  --glass-border:  rgba(255, 255, 255, 0.70);
+  --glass-hi:      inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
-  --blue:   #2563EB;
-  --amber:  #D97706;
-  --red:    #DC2626;
-  --violet: #7C3AED;
+  /* Text — kept dark for cheap village screens and older clerks */
+  --ink:          #1C1614;
+  --ink-2:        #4A3C36;
+  --muted:        #6E5E58;
+  --line:         rgba(122, 90, 76, 0.16);
+  --line-2:       rgba(122, 90, 76, 0.10);
 
-  --shadow-sm: 0 1px 2px rgba(16,40,28,0.04), 0 1px 3px rgba(16,40,28,0.06);
-  --shadow-md: 0 4px 16px rgba(16,40,28,0.06), 0 1px 3px rgba(16,40,28,0.05);
-  --shadow-lg: 0 18px 48px rgba(16,40,28,0.12);
+  /* Accent (was green; --brand* names kept so every page re-themes itself) */
+  --brand:        #E0593C;   /* coral, darkened a touch for 4.5:1 on cream */
+  --brand-strong: #C2452D;   /* deep rust */
+  --brand-soft:   #FCE6DE;
+  --brand-ring:   rgba(238, 106, 77, 0.28);
+  --coral:        #EE6A4D;
+  --rust:         #C2452D;
+  --cta:          #1C1614;   /* near-black primary pill */
 
-  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 22px;
+  --success:      #2F9E5B;
+  --success-soft: #DDF1E3;
+  --blue:   #4F7BF0;
+  --amber:  #C27A12;
+  --red:    #E04444;
+  --violet: #7C5CE0;
+  --teal:   #1FA391;
+
+  --shadow-sm: 0 1px 2px rgba(60,30,20,0.05), 0 2px 6px rgba(60,30,20,0.05);
+  --shadow-md: 0 10px 30px rgba(60,30,20,0.08), 0 1px 3px rgba(60,30,20,0.05);
+  --shadow-lg: 0 20px 60px rgba(60,30,20,0.14);
+
+  --r-sm: 10px; --r-md: 14px; --r-lg: 22px; --r-xl: 28px;
 
   /* Set by ZoomControls (body.style.zoom). Every viewport-height wrapper
      divides 100vh by this so the shell/root/body still fill the screen after
@@ -38,197 +60,195 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* html/#root/body all carry the app background, so ANY strip exposed by zoom
-   or by browser overscroll paints the theme colour + dotted pattern, never
-   white (web) or the dark Electron window. The `calc(100vh / var(--zoom-frac))`
-   min-heights compensate for `body { zoom: <N>% }`: at 70% zoom each expands
-   to 142.8vh, which after scaling lands back at 100vh — no blank strip. */
+/* html/#root/body all carry the background so ANY strip exposed by zoom or
+   overscroll paints the theme, never white. The calc(100vh / zoom-frac)
+   min-heights compensate for `body { zoom: N% }`. */
 html {
   background: var(--bg);
-  background-image: radial-gradient(rgba(24,165,88,0.05) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
   min-height: 100vh;
 }
-#root {
-  background: var(--bg);
-  min-height: calc(100vh / var(--zoom-frac));
-}
+#root { min-height: calc(100vh / var(--zoom-frac)); }
 
 body {
   background: var(--bg);
-  background-image: radial-gradient(rgba(24,165,88,0.05) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
   min-height: calc(100vh / var(--zoom-frac));
-  color: #0a0a0a;
-  /* System-native stack — no webfont round-trip, and the OS default renders
-     cleanest at any DPI on every target: Segoe UI Variable (Win 11) / Segoe UI
-     (Win 10/8), San Francisco (macOS/iOS via -apple-system + BlinkMacSystem-
-     Font), Roboto (Android/ChromeOS), then a generic sans-serif fallback. */
+  color: var(--ink);
+  /* System-native stack — no webfont round-trip (works offline, renders
+     cleanly on Win 7 → 11, macOS, Android). */
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI",
                Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 0;
 }
 
-/* Cards */
+/* Tabular figures wherever numbers are compared */
+.num, td, .stat-number { font-variant-numeric: tabular-nums; }
+
+/* One italic serif word in headlines (no webfont — Georgia ships everywhere) */
+.serif-accent {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-style: italic; font-weight: 400; letter-spacing: 0;
+  background: linear-gradient(transparent 62%, rgba(255,255,255,0.35) 62%, rgba(255,255,255,0.35) 92%, transparent 92%);
+  padding: 0 4px;
+}
+
+/* Visible coral focus ring for keyboard users everywhere */
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 8px; }
+
+/* ---------- Cards ---------- */
 .glass-card {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-md), var(--glass-hi);
 }
 
-/* Buttons */
+/* Chrome pieces that really get frosted */
+.glass-chrome {
+  background: rgba(255, 248, 243, 0.72);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md), var(--glass-hi);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* ---------- Buttons (all pills) ---------- */
 .btn-3d, .btn-primary {
-  background: var(--brand);
+  background: var(--cta);
   border: 1px solid transparent;
-  border-radius: var(--r-md);
+  border-radius: 999px;
   color: #fff;
   font-weight: 600;
-  padding: 10px 18px;
+  padding: 10px 20px;
   font-size: 14px;
   cursor: pointer;
   transition: transform .12s ease, box-shadow .15s ease, background .15s ease;
-  box-shadow: 0 1px 2px rgba(16,40,28,.12), 0 6px 16px var(--brand-ring);
+  box-shadow: 0 6px 18px rgba(28,22,20,0.18);
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 }
-.btn-3d:hover, .btn-primary:hover { background: var(--brand-strong); transform: translateY(-1px); }
-.btn-3d:active, .btn-primary:active { transform: translateY(0); }
-.btn-3d:disabled, .btn-primary:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.btn-3d:hover, .btn-primary:hover { background: #3A2E2A; transform: translateY(-1px); }
+.btn-3d:active, .btn-primary:active { transform: scale(0.98); }
+.btn-3d:disabled, .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+.btn-coral {
+  background: var(--brand); color: #fff; border: 1px solid transparent; border-radius: 999px;
+  padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 6px 18px var(--brand-ring); transition: transform .12s ease, background .15s ease;
+}
+.btn-coral:hover { background: var(--brand-strong); }
+.btn-coral:active { transform: scale(0.98); }
 
 .btn-secondary {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  color: var(--ink-2);
-  padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  color: var(--ink);
+  padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
   transition: all .15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   box-shadow: var(--shadow-sm);
 }
-.btn-secondary:hover { background: var(--surface-2); color: var(--ink); }
+.btn-secondary:hover { background: #fff; }
+.btn-secondary:active { transform: scale(0.98); }
 
-.btn-danger { background: #fff; border: 1px solid rgba(220,38,38,.25); border-radius: var(--r-sm); color: var(--red); padding: 6px 12px; cursor: pointer; transition: all .2s; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.btn-danger:hover { background: rgba(220,38,38,.07); }
-.btn-info { background: #fff; border: 1px solid rgba(37,99,235,.25); border-radius: var(--r-sm); color: var(--blue); padding: 6px 12px; cursor: pointer; transition: all .2s; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.btn-info:hover { background: rgba(37,99,235,.07); }
-.btn-success { background: var(--brand-soft); border: 1px solid rgba(24,165,88,.3); border-radius: var(--r-sm); color: var(--brand-strong); padding: 6px 12px; cursor: pointer; transition: all .2s; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.btn-success:hover { background: #DBF0E4; }
+.btn-ghost {
+  background: rgba(255, 244, 236, 0.6); border: 1px solid var(--glass-border); border-radius: 999px;
+  color: var(--ink); padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; transition: background .15s;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.85); }
+.btn-ghost:active { transform: scale(0.98); }
 
-/* Inputs */
+.btn-danger { background: #fff; border: 1px solid rgba(224,68,68,.28); border-radius: 999px; color: var(--red); padding: 6px 14px; cursor: pointer; transition: all .2s; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-danger:hover { background: rgba(224,68,68,.08); }
+.btn-info { background: #fff; border: 1px solid rgba(79,123,240,.3); border-radius: 999px; color: #2F5BD0; padding: 6px 14px; cursor: pointer; transition: all .2s; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-info:hover { background: rgba(79,123,240,.08); }
+/* Success stays green — it means "paid / saved", not brand */
+.btn-success { background: var(--success-soft); border: 1px solid rgba(47,158,91,.3); border-radius: 999px; color: #1F7A43; padding: 6px 14px; cursor: pointer; transition: all .2s; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-success:hover { background: #CDEBD6; }
+
+/* ---------- Inputs ---------- */
 .input-3d, .input-field {
-  background: var(--surface);
+  background: var(--surface-solid);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   color: var(--ink);
   padding: 11px 14px;
   font-size: 14px; width: 100%;
   transition: all .15s;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--glass-hi);
 }
 .input-3d:focus, .input-field:focus {
   outline: none;
-  border-color: var(--brand);
+  border-color: var(--coral);
   box-shadow: 0 0 0 4px var(--brand-ring);
 }
-/* Placeholders keep a lighter grey so the typed text (which is now near-black)
-   is visually distinct from the ghost text. Explicit colour — deliberately NOT
-   var(--muted), which has been darkened for helper text. */
 .input-3d::placeholder, .input-field::placeholder,
-input::placeholder, textarea::placeholder { color: #9ca3af; }
+input::placeholder, textarea::placeholder { color: #A8968E; }
 
-/* Global darkening for Tailwind's most common light-grey utilities. They are
-   used all over the app for data cells, row values and secondary lines that
-   read as "grey" and hurt readability on cheap panels. Darkened once here so
-   every page benefits without touching each file. text-slate-400/gray-400 are
-   left alone — those are typically intentional empty-state / caption text. */
-.text-slate-500, .text-gray-500 { color: #1e293b; }
-.text-slate-600, .text-gray-600 { color: #0f172a; }
-.text-slate-700, .text-gray-700 { color: #0a0a0a; }
+/* Global darkening for Tailwind's light-grey utilities used across pages
+   (readability on cheap panels). Warm-tinted to match the theme. */
+.text-slate-500, .text-gray-500 { color: #3A2E2A; }
+.text-slate-600, .text-gray-600 { color: #2A211E; }
+.text-slate-700, .text-gray-700 { color: #1C1614; }
 
 .label-text { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 7px; letter-spacing: .2px; }
 
-/* Stat cards */
+/* ---------- Stat cards ---------- */
 .stat-card-3d, .stat-card {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   border-radius: var(--r-lg);
   padding: 20px 22px;
   position: relative; overflow: hidden;
-  box-shadow: var(--shadow-md);
-  transition: transform .18s ease, box-shadow .18s ease;
+  box-shadow: var(--shadow-md), var(--glass-hi);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
 }
-.stat-card-3d:hover, .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.stat-card-3d:hover, .stat-card:hover { transform: translateY(-2px); background: rgba(255,252,250,0.92); }
 
-/* Colorful stat card variants — Dashboard mein use hote hain */
-.stat-card-blue {
-  background: linear-gradient(135deg, #1D4ED8, #2563EB);
-  border: none;
+/* Coloured variants used on Deductions / Reports / Payment pages. They carry
+   white text inline, so they stay saturated — re-tinted to the warm palette. */
+.stat-card-blue, .stat-card-green, .stat-card-purple, .stat-card-orange {
+  border: 1px solid rgba(255,255,255,0.35);
   color: #fff;
   border-radius: var(--r-lg);
   padding: 20px 22px;
-  box-shadow: 0 8px 24px rgba(37,99,235,0.35);
   transition: transform .18s ease, box-shadow .18s ease;
 }
-.stat-card-blue:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(37,99,235,0.45); }
+.stat-card-blue   { background: linear-gradient(135deg, #3E66D6, #5B86F2); box-shadow: 0 12px 30px rgba(79,123,240,0.30); }
+.stat-card-green  { background: linear-gradient(135deg, #17806F, #1FA391); box-shadow: 0 12px 30px rgba(31,163,145,0.30); }
+.stat-card-purple { background: linear-gradient(135deg, #C2452D, #EE6A4D); box-shadow: 0 12px 30px rgba(238,106,77,0.32); }
+.stat-card-orange { background: linear-gradient(135deg, #A8600A, #D88A1F); box-shadow: 0 12px 30px rgba(194,122,18,0.30); }
+.stat-card-blue:hover, .stat-card-green:hover, .stat-card-purple:hover, .stat-card-orange:hover { transform: translateY(-2px); }
 
-.stat-card-green {
-  background: linear-gradient(135deg, #15803D, #16A34A);
-  border: none;
-  color: #fff;
-  border-radius: var(--r-lg);
-  padding: 20px 22px;
-  box-shadow: 0 8px 24px rgba(21,128,61,0.35);
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.stat-card-green:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(21,128,61,0.45); }
-
-.stat-card-purple {
-  background: linear-gradient(135deg, #6D28D9, #7C3AED);
-  border: none;
-  color: #fff;
-  border-radius: var(--r-lg);
-  padding: 20px 22px;
-  box-shadow: 0 8px 24px rgba(109,40,217,0.35);
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.stat-card-purple:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(109,40,217,0.45); }
-
-.stat-card-orange {
-  background: linear-gradient(135deg, #B45309, #D97706);
-  border: none;
-  color: #fff;
-  border-radius: var(--r-lg);
-  padding: 20px 22px;
-  box-shadow: 0 8px 24px rgba(180,83,9,0.35);
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.stat-card-orange:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(180,83,9,0.45); }
-
-/* Tables */
+/* ---------- Tables ---------- */
 .table-3d, .table-container {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  background: rgba(255, 252, 249, 0.85);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-md);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
-.table-3d thead, .table-header {
-  background: var(--surface-2);
-}
+.table-3d thead, .table-header { background: rgba(250, 232, 222, 0.85); }
 .table-3d thead th, .table-header th {
-  color: var(--ink-2); font-weight: 600; font-size: 12px;
+  color: var(--ink-2); font-weight: 700; font-size: 12px;
   padding: 13px 16px; letter-spacing: .4px; text-transform: uppercase; text-align: left;
   border-bottom: 1px solid var(--line);
 }
 .table-3d tbody tr, .table-row { border-bottom: 1px solid var(--line-2); transition: background .15s; }
 .table-3d tbody tr:last-child, .table-row:last-child { border-bottom: none; }
-.table-3d tbody tr:hover, .table-row:hover { background: var(--brand-soft); }
+.table-3d tbody tr:hover, .table-row:hover { background: rgba(252, 230, 222, 0.6); }
 .table-3d tbody tr td, .table-row td { color: var(--ink); font-size: 13px; padding: 12px 16px; }
 
-/* Modal */
-.modal-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(17,33,26,.35); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 20px; }
+/* ---------- Modal ---------- */
+.modal-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(40,22,16,.32); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .modal-3d, .modal-box {
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--surface-solid);
+  border: 1px solid var(--glass-border);
   border-radius: var(--r-xl);
   padding: 28px;
   box-shadow: var(--shadow-lg);
@@ -236,171 +256,189 @@ input::placeholder, textarea::placeholder { color: #9ca3af; }
 }
 .modal-title { color: var(--ink); font-size: 20px; font-weight: 800; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
 
-/* Misc */
-.page-title { color: var(--ink); font-size: 26px; font-weight: 800; letter-spacing: -.4px; display: flex; align-items: center; gap: 12px; }
-.badge-3d { background: var(--brand-soft); border: 1px solid rgba(24,165,88,.3); border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: var(--brand-strong); display: inline-block; }
-.info-chip, .success-chip { background: var(--brand-soft); border: 1px solid rgba(24,165,88,.3); border-radius: var(--r-sm); padding: 4px 12px; color: var(--brand-strong); font-size: 12px; font-weight: 600; }
-.warning-box, .error-box { background: rgba(220,38,38,.06); border: 1px solid rgba(220,38,38,.22); border-radius: var(--r-md); padding: 12px 16px; color: var(--red); font-size: 13px; white-space: pre-line; }
-.farmer-found-box { background: var(--brand-soft); border: 1px solid rgba(24,165,88,.3); border-radius: var(--r-md); padding: 12px 16px; }
+/* ---------- Misc ---------- */
+.page-title { color: var(--ink); font-size: 30px; font-weight: 800; letter-spacing: -.8px; display: flex; align-items: center; gap: 12px; }
+.badge-3d { background: var(--brand-soft); border: 1px solid rgba(238,106,77,.3); border-radius: 999px; padding: 3px 11px; font-size: 11px; font-weight: 700; color: var(--brand-strong); display: inline-block; }
+.info-chip { background: var(--brand-soft); border: 1px solid rgba(238,106,77,.3); border-radius: 999px; padding: 4px 12px; color: var(--brand-strong); font-size: 12px; font-weight: 600; }
+.success-chip { background: var(--success-soft); border: 1px solid rgba(47,158,91,.3); border-radius: 999px; padding: 4px 12px; color: #1F7A43; font-size: 12px; font-weight: 600; }
+.warning-box, .error-box { background: rgba(224,68,68,.07); border: 1px solid rgba(224,68,68,.25); border-radius: var(--r-md); padding: 12px 16px; color: #B42318; font-size: 13px; white-space: pre-line; }
+.farmer-found-box { background: var(--success-soft); border: 1px solid rgba(47,158,91,.3); border-radius: var(--r-md); padding: 12px 16px; }
 .divider { border: none; border-top: 1px solid var(--line); margin: 20px 0; }
-.page-wrapper { max-width: 1400px; margin: 0 auto; padding: 24px 28px; }
+.page-wrapper { max-width: 1480px; margin: 0 auto; padding: 24px 28px; }
 
-/* Navbar */
-.navbar {
-  background: rgba(255,255,255,0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+.pill {
+  display: inline-flex; align-items: center; gap: 4px; border-radius: 999px;
+  padding: 3px 9px; font-size: 11px; font-weight: 700; white-space: nowrap;
 }
+.pill-up   { background: var(--success-soft); color: #1F7A43; }
+.pill-down { background: #FDE2E2; color: #B42318; }
+.pill-flat { background: rgba(122,90,76,0.10); color: var(--ink-2); }
 
-/* Sidebar */
-.sidebar {
+/* Pulsing live dot */
+.live-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+.live-dot::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  background: currentColor; opacity: .35; animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse { 0% { transform: scale(.6); opacity: .45; } 100% { transform: scale(1.8); opacity: 0; } }
+
+/* Hover lift for interactive cards */
+.lift { transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+.lift:hover { transform: translateY(-2px); background: rgba(255,252,250,0.92); box-shadow: var(--shadow-lg), var(--glass-hi); }
+
+/* ---------- Dashboard bento ---------- */
+.bento-shell {
+  background: rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--r-xl);
+  padding: 16px;
+  box-shadow: var(--glass-hi);
+}
+.bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-flow: row dense;
+  gap: 16px;
+}
+.bento > * { min-width: 0; }
+.bento-card {
   background: var(--surface);
-  border-right: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-md), var(--glass-hi);
+  padding: 20px 22px;
+}
+.card-title { font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: -.2px; }
+.card-meta  { font-size: 13px; color: var(--muted); }
+.big-num    { font-weight: 800; letter-spacing: -1.2px; line-height: 1; font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .span-2, .span-3, .span-4 { grid-column: span 2; }
+}
+@media (min-width: 1280px) {
+  .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: span 3; }
+  .span-4 { grid-column: span 4; }
+}
+@media (max-width: 767px) {
+  .bento-shell { padding: 10px; border-radius: var(--r-lg); }
+  .bento-card { padding: 16px; border-radius: var(--r-lg); }
 }
 
-/* Desktop layout: pin the whole shell to the viewport so only the main
-   content scrolls. The critical bits are (1) a DEFINITE height on the shell
-   with overflow:hidden — so the page can't grow past the viewport — and
-   (2) min-height:0 on the flex children, because a flex item's default
-   min-height:auto refuses to shrink below its content, which would let tall
-   content push the row (and the sidebar) taller than the screen. Scoped to
-   desktop so the mobile fixed drawer (max-width: 768px) is untouched. */
+/* ---------- App shell ---------- */
+.navbar { flex-shrink: 0; }
+
+/* Desktop: pin the shell to the viewport so only the main content scrolls.
+   Definite height + overflow hidden on the shell, and min-height:0 on flex
+   children so tall content can't push the row taller than the screen. */
 @media (min-width: 769px) {
   .app-shell {
-    /* 100vh / zoom-frac so, after body's `zoom` scaling, the shell still fills
-       the viewport at any zoom level (e.g. 70% -> 142.8vh -> 100vh visually).
-       Without this, `.app-shell { height: 100vh }` at 70% zoom rendered as
-       only 70vh, leaving a blank strip below the sidebar and main content. */
     height: calc(100vh / var(--zoom-frac));
     overflow: hidden;
+    padding: 14px;
+    gap: 14px;
   }
-  .navbar {
-    flex-shrink: 0; /* keep the 56px navbar from being squeezed */
-  }
-  .app-body-row {
-    flex: 1;
-    min-height: 0;  /* allow the row to be shorter than its content */
-    overflow: hidden;
-  }
+  .app-body-row { flex: 1; min-height: 0; overflow: hidden; }
   .sidebar {
     height: 100%;
-    overflow-y: auto; /* only scrolls if the menu itself overflows */
     flex-shrink: 0;
   }
+  .main-column { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
   .main-content {
     flex: 1;
-    min-height: 0;    /* let overflow-y actually take effect */
+    min-height: 0;
     height: 100%;
-    overflow-y: auto; /* ONLY this area scrolls */
+    overflow-y: auto;
+    border-radius: var(--r-xl);
   }
 }
 
-/* Animations */
+/* ---------- Animations ---------- */
 @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes slideIn { from { transform: translateX(60px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes paletteIn { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
 .animate-fadeIn { animation: fadeIn .4s ease; }
-.animate-fadeUp { animation: fadeIn .35s ease; }
+.animate-fadeUp { animation: fadeIn .45s ease both; }
 .animate-slideIn { animation: slideIn .3s ease; }
 
-/* Scrollbar */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- Scrollbar ---------- */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #D2DDD7; border-radius: 999px; border: 3px solid var(--bg); }
-::-webkit-scrollbar-thumb:hover { background: #BFCEC6; }
+::-webkit-scrollbar-thumb { background: rgba(160,120,104,0.35); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(160,120,104,0.55); background-clip: padding-box; }
 
-/* Keep the text caret visible everywhere (Windows/Chromium can drop it after a
-   native confirm() dialog). */
-input, textarea, select, [contenteditable] {
-  caret-color: auto !important;
-}
-input:focus, textarea:focus, select:focus {
-  caret-color: var(--ink, #000) !important;
-  outline: none;
-}
+/* Keep the text caret visible everywhere (Windows/Chromium can drop it after
+   a native confirm() dialog). */
+input, textarea, select, [contenteditable] { caret-color: auto !important; }
+input:focus, textarea:focus, select:focus { caret-color: var(--ink, #000) !important; outline: none; }
 
 /* Table input */
-.table-input { width: 100%; background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--ink); padding: 5px 8px; text-align: center; font-size: 13px; transition: all .15s; }
+.table-input { width: 100%; background: transparent; border: 1px solid transparent; border-radius: 8px; color: var(--ink); padding: 5px 8px; text-align: center; font-size: 13px; transition: all .15s; }
 .table-input:hover { background: var(--surface-2); border-color: var(--line); }
-.table-input:focus { outline: none; background: #fff; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-ring); }
+.table-input:focus { outline: none; background: #fff; border-color: var(--coral); box-shadow: 0 0 0 3px var(--brand-ring); }
 
 /* Select */
-select { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 14px; font-size: 14px; }
-select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-ring); }
+select { background: var(--surface-solid); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 14px; font-size: 14px; }
+select:focus { outline: none; border-color: var(--coral); box-shadow: 0 0 0 4px var(--brand-ring); }
 
-/* Print */
+/* ---------- Print ---------- */
 @media print {
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-  /* UI zoom (body.style.zoom, inline) must not scale printed reports. */
-  body { background: #fff !important; background-image: none !important; zoom: 1 !important; }
+  html, body { background: #fff !important; background-image: none !important; zoom: 1 !important; }
   body * { visibility: hidden !important; }
   #report-sheet, #report-sheet * { visibility: visible !important; }
   #report-sheet { position: absolute !important; left: 0; top: 0; width: 100%; margin: 0; padding: 16px; box-shadow: none; background: #fff; color: #000; }
-
-  /* Keep table/row dividers visible on paper (light #ddd borders otherwise
-     print nearly invisible). Force solid black, collapsed borders. */
   #report-sheet table { border-collapse: collapse !important; }
-  #report-sheet table,
-  #report-sheet th,
-  #report-sheet td {
-    border: 1px solid #000 !important;
-  }
-  #report-sheet tr {
-    border-bottom: 1px solid #000 !important;
-  }
-
-  /* Cash Book: keep जमा | भुगतान side-by-side on paper (never stack). */
+  #report-sheet table, #report-sheet th, #report-sheet td { border: 1px solid #000 !important; }
+  #report-sheet tr { border-bottom: 1px solid #000 !important; }
   #report-sheet .cashbook-sides { flex-wrap: nowrap !important; gap: 8px !important; }
   #report-sheet .cashbook-sides table { min-width: 0 !important; font-size: 9px !important; }
   #report-sheet .cashbook-sides th, #report-sheet .cashbook-sides td { padding: 2px 3px !important; }
 }
 
-/* Mobile / responsive (functional layout rules preserved from previous theme) */
+/* ---------- Mobile ---------- */
 @media (max-width: 768px) {
-  /* Sidebar becomes a fixed slide-in drawer (portaled to <body> in the
-     component). Kept here so the mobile drawer keeps working. */
+  /* Sidebar becomes a fixed slide-in drawer (portaled to <body>). */
   .sidebar {
     position: fixed;
-    left: -240px;
-    top: 56px;
-    height: calc(100vh - 56px);
-    width: 220px;
+    left: -300px;
+    top: 64px;
+    height: calc(100vh - 72px);
+    width: 260px !important;
     overflow-y: auto;
     z-index: 50;
     transition: left 0.3s ease;
+    background: rgba(255, 248, 243, 0.96) !important; /* readable over busy content */
   }
-  .sidebar.open { left: 0; }
+  .sidebar.open { left: 8px; }
+  .sidebar-collapse-btn { display: none !important; }
 
-  /* Hamburger visible on mobile */
   .hamburger { display: flex !important; }
-
-  /* Main content full width */
   .main-content { margin-left: 0 !important; }
 
-  /* Responsive grids */
   .stats-grid { grid-template-columns: 1fr 1fr !important; }
   .option-cards-grid { grid-template-columns: 1fr !important; }
   .form-grid { grid-template-columns: 1fr !important; }
 
-  /* Tables scrollable */
   .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-  /* Modal full screen on mobile */
   .modal-box, .modal-3d { width: 95vw !important; max-width: 95vw !important; margin: 10px; padding: 16px !important; }
 
-  /* Page padding smaller */
-  .page-wrapper { padding: 14px 14px !important; }
+  .page-wrapper { padding: 14px 12px !important; }
 
-  /* Navbar adjustments */
   .navbar-center { display: none; }
   .navbar-email { display: none; }
 
   /* iOS: 16px inputs avoid zoom */
   input, select, textarea { font-size: 16px !important; }
 
-  /* Touch-friendly buttons */
   button { min-height: 40px; }
 
-  /* Milk collection full screen on mobile */
   .collection-window { padding: 8px !important; }
   .collection-panels { flex-direction: column !important; }
   .collection-form-panel { width: 100% !important; }
@@ -408,5 +446,5 @@ select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px 
 
 @media (max-width: 480px) {
   .stats-grid { grid-template-columns: 1fr !important; }
-  .page-title { font-size: 20px !important; }
+  .page-title { font-size: 22px !important; }
 }
