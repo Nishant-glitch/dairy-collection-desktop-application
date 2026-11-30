@@ -181,37 +181,37 @@ const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate, isOpen, onCl
         transition: 'width .22s ease',
       }}
     >
-      {/* Collapse handle on the edge */}
-      <button
-        className="sidebar-collapse-btn"
-        onClick={toggleCollapsed}
-        aria-label={rail ? 'Sidebar kholo' : 'Sidebar chhota karo'}
-        style={{
-          position: 'absolute', right: -13, top: 30, width: 26, height: 26, borderRadius: '50%',
-          background: '#fff', border: '1px solid var(--line)', boxShadow: 'var(--shadow-sm)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 5,
-          color: 'var(--ink-2)',
-        }}
-      >
-        <ChevronLeft size={15} style={{ transform: rail ? 'rotate(180deg)' : 'none', transition: 'transform .2s' }} />
-      </button>
-
       {/* Logo + society */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, justifyContent: rail ? 'center' : 'flex-start' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, justifyContent: rail ? 'center' : 'flex-start', flexDirection: rail ? 'column' : 'row' }}>
         <img
           src="/pwa-192x192.png" alt="DCS Pro"
           style={{ width: 42, height: 42, borderRadius: 14, boxShadow: '0 6px 16px rgba(60,30,20,0.18)', flexShrink: 0 }}
         />
         {!rail && (
           <div style={{ minWidth: 0 }}>
-            <div title={dcsInfo.name || 'DCS Pro'} style={{ fontWeight: 800, fontSize: 14, color: 'var(--ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div title={dcsInfo.name || 'DCS Pro'} style={{ fontWeight: 800, fontSize: 13.5, lineHeight: 1.2, color: 'var(--ink)', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', wordBreak: 'break-word' }}>
               {dcsInfo.name || 'DCS Pro'}
             </div>
-            <div style={{ fontSize: 11.5, color: 'var(--muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              {dcsInfo.code ? `Code ${dcsInfo.code}` : 'Dairy Collection'}{dcsInfo.phone ? ` · ${dcsInfo.phone}` : ''}
+            <div title={dcsInfo.phone ? `Ph: ${dcsInfo.phone}` : undefined} style={{ fontSize: 11.5, marginTop: 2, color: 'var(--muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {dcsInfo.code ? `Code ${dcsInfo.code}` : 'Dairy Collection'}
             </div>
           </div>
         )}
+        {/* Collapse toggle — inside the card so it never overlaps the top bar */}
+        <button
+          className="sidebar-collapse-btn"
+          onClick={toggleCollapsed}
+          aria-label={rail ? 'Sidebar kholo' : 'Sidebar chhota karo'}
+          title={rail ? 'Sidebar kholo' : 'Sidebar chhota karo'}
+          style={{
+            marginLeft: rail ? 0 : 'auto', width: 30, height: 30, minHeight: 30, borderRadius: '50%', flexShrink: 0,
+            background: 'rgba(255,255,255,0.8)', border: '1px solid var(--line)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer',
+            color: 'var(--ink-2)',
+          }}
+        >
+          <ChevronLeft size={16} style={{ transform: rail ? 'rotate(180deg)' : 'none', transition: 'transform .2s' }} />
+        </button>
       </div>
 
       {/* Search pill → command palette */}
